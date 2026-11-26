@@ -158,7 +158,8 @@ let previewUrl = "";
 let installPrompt = null;
 let modelSessionPromise = null;
 
-if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true) {
+const isNativeApp = window.Capacitor?.isNativePlatform() === true;
+if (isNativeApp || window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true) {
   installButton.hidden = true;
 }
 
@@ -367,7 +368,11 @@ window.addEventListener("beforeinstallprompt", (event) => {
 installButton.addEventListener("click", async () => {
   installHelp.hidden = false;
   if (!installPrompt) {
-    installHelp.textContent = "On your phone, open the browser menu and choose “Add to Home screen” or “Install app”.";
+    const isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    installHelp.textContent = isAppleMobile
+      ? "Open Fieldnote in Safari, tap Share, then choose Add to Home Screen. Keep it online for the first download so the model is available offline."
+      : "Open the browser menu and choose Add to Home screen or Install app. Keep it online for the first download so the model is available offline.";
     return;
   }
 
@@ -460,7 +465,7 @@ document.querySelector("#new-check").addEventListener("click", () => {
 updateSubmitState();
 updateAiStatus();
 
-if ("serviceWorker" in navigator && window.isSecureContext) {
+if (!isNativeApp && "serviceWorker" in navigator && window.isSecureContext) {
   navigator.serviceWorker.register("/service-worker.js").catch((error) => {
     console.error("Fieldnote offline app shell could not be registered.", error);
   });

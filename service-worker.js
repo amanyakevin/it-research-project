@@ -1,4 +1,4 @@
-const CACHE_NAME = "fieldnote-shell-v10-network-first-app";
+const CACHE_NAME = "fieldnote-shell-v11-mobile";
 const APP_SHELL = [
   "/",
   "/index.html",

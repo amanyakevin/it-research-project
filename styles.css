@@ -16,6 +16,13 @@
 
 * { box-sizing: border-box; }
 
+html { -webkit-text-size-adjust: 100%; }
+img { max-width: 100%; }
+button:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 3px solid #356d4a;
+  outline-offset: 3px;
+}
+
 body {
   margin: 0;
   min-width: 320px;
@@ -393,6 +400,29 @@ footer {
 }
 
 @media (max-width: 760px) {
+  body { background-attachment: scroll; }
+  .topbar > *, .form-heading > *, .result-heading > *, .result-card { min-width: 0; }
+  .topbar-note { order: 3; flex-basis: 100%; line-height: 1.5; }
+  .install-button { min-height: 44px; margin-left: auto; font-size: 13px; }
+  .status-dot { flex-shrink: 0; }
+  .form-heading { flex-wrap: wrap; }
+  select, input[type="text"], textarea { font-size: 16px; min-height: 48px; }
+  .field-label, .more-details summary { font-size: 14px; }
+  .field-help, .privacy-note, .form-error { font-size: 12px; line-height: 1.6; }
+  .upload-empty strong { font-size: 14px; }
+  .upload-empty span { font-size: 12px; }
+  .remove-photo { width: 44px; height: 44px; }
+  .more-details summary { min-height: 48px; padding-right: 8px; }
+  .submit-button { height: auto; min-height: 52px; padding: 13px 16px; gap: 12px; font-size: 15px; text-align: left; }
+  .button-arrow { flex-shrink: 0; }
+  .result-heading { flex-direction: column; align-items: flex-start; }
+  .result-badge { max-width: 100%; font-size: 12px; line-height: 1.5; }
+  .result-summary { font-size: 14px; }
+  .result-card h3, .advice-label { font-size: 14px; }
+  .result-card li, .result-caution, .tips li { font-size: 13px; }
+  .text-button { min-height: 44px; font-size: 14px; }
+  .footer-brand { flex-wrap: wrap; }
+  .result-section, .trust-note, footer { overflow-wrap: anywhere; }
   .topbar { min-height: 65px; flex-wrap: wrap; padding: 10px 20px; }
   main { padding: 31px 20px 56px; }
   .intro { margin-bottom: 24px; }
@@ -405,6 +435,10 @@ footer {
   .result-section { padding: 24px 21px; }
   .result-grid { grid-template-columns: 1fr; }
   footer { gap: 9px; flex-direction: column; padding: 16px 20px 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
 
 @media (max-width: 420px) {

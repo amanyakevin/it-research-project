@@ -16,6 +16,24 @@ To see a result, select cassava or maize, choose a photo, optionally select the 
 
 The PWA is intended for current Android and iPhone browsers. Installation and offline caching require an HTTPS deployment; `localhost` is the local-development exception. For online phone access, publish the static app files (`index.html`, `app.js`, `styles.css`, `manifest.webmanifest`, `service-worker.js`, and `assets/`) at the web root of an HTTPS static host. No inference server is needed for this research prototype. Keep the phone connected while the app and model are first downloaded; the browser may later evict offline data to free storage.
 
+## iPhone development testing
+
+The `ios/` folder contains a Capacitor native project that bundles the app, images, model, and WebAssembly runtime. It does not require the Python server. Native builds skip PWA service-worker registration because the files ship inside the app.
+
+On a Mac with Xcode installed:
+
+```sh
+npm ci
+npm run ios:sync
+npm run ios:open
+```
+
+In Xcode, select the App target, set a unique bundle identifier under Signing & Capabilities, enable automatic signing, and select your Apple account's Personal Team. Connect your iPhone, enable Developer Mode when requested, select the phone as the run destination, and press Run. A free Apple account supports testing on your own device, with provisioning that expires after seven days. A paid membership is required for TestFlight and normal distribution. Windows cannot compile this Xcode project or produce a signed IPA.
+
+For testing without Xcode or Apple signing, deploy the web app to HTTPS, open it in Safari, and choose Share → Add to Home Screen. This installs the web app rather than an IPA. Keep it online until its files and model finish caching, then test offline photo analysis. Native photo selection, inference, and offline behavior still require verification on an actual iPhone before calling the iOS build ready.
+
+`npm run build` creates a standalone `www/` web bundle. `npm test` runs the server and local asset checks.
+
 ## Research model and limitations
 
 The bundled prototype model is [Gopina/maize-disease-classifier](https://huggingface.co/Gopina/maize-disease-classifier), pinned to repository commit `812be29a9806d94f2d9a2cb84bc09b69b7974e62`. The repository declares an MIT license in its metadata but does not include a license file; verify reuse rights before a public release. The ONNX MobileNetV3-Small model returns five classes: healthy, maize rust, maize blight, cassava mosaic, and bean spot. Fieldnote only displays the healthy class or a class matching the crop the user selected; it refuses a top result that belongs to another crop.

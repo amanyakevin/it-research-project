@@ -1,0 +1,12 @@
+node_modules/
+www/
+.dist/
+__pycache__/
+*.pyc
+ios/App/App/public/
+ios/App/App/capacitor.config.json
+ios/App/CapApp-SPM/.build/
+build/
+*.ipa
+*.xcarchive
+xcuserdata/
